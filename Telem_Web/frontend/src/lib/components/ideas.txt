@@ -1,0 +1,28 @@
+visual display of voltage and temp for every cell - we have 5 modeles by 23 cells -> 150 cells, we only get 100 temperatures
+display of torque, rpm per wheel
+battery voltage, pack voltage
+
+side menu that allows u to select what you want on the interface
+checkbox the widgets
+store the widgets in an array, use a for loop to see which widgets are active/being used
+
+later:
+hardcode optimal slip ratio, take data on actual slip ratio -> make a graph with both sets of data to compare and fine tune
+
+
+ECU Data:
+    Position  (x, y, z)
+    GPS_velocity
+    ECU state
+
+    Drive data:
+        Per wheel
+        Torque, rpm
+
+BMS Data:
+    BMS_fault(s)
+    Digital fault signal (source of truth)
+    Fault type: UV, OV, etc
+    Fault cell & module
+
+    Pack voltage

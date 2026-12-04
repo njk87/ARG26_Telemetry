@@ -1,0 +1,48 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "ARG26 XBee: Record 60 seconds",
+            "type": "process",
+            "command": "${env:USERPROFILE}\\.platformio\\penv\\Scripts\\python.exe",
+            "args": [
+                "-u",
+                "capture.py",
+                "--port",
+                "${input:arg26XbeePort}",
+                "--duration",
+                "60",
+                "--distance=${input:arg26XbeeDistance}",
+                "--label=${input:arg26XbeeNotes}"
+            ],
+            "options": {
+                "cwd": "${workspaceFolder}/XBee_Range"
+            },
+            "presentation": {
+                "reveal": "always",
+                "panel": "dedicated",
+                "clear": true
+            },
+            "problemMatcher": []
+        }
+    ],
+    "inputs": [
+        {
+            "id": "arg26XbeePort",
+            "type": "promptString",
+            "description": "XBee Explorer receiver COM port",
+            "default": "COM12"
+        },
+        {
+            "id": "arg26XbeeDistance",
+            "type": "promptString",
+            "description": "Measured antenna separation in metres"
+        },
+        {
+            "id": "arg26XbeeNotes",
+            "type": "promptString",
+            "description": "Capture notes (optional)",
+            "default": ""
+        }
+    ]
+}

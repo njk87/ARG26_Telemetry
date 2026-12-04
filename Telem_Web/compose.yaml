@@ -1,0 +1,15 @@
+services:
+  backend:
+    build: backend
+    ports:
+      - "5000:5000"
+
+  frontend:
+    build: frontend
+
+  nginx:
+    image: nginx
+    volumes:
+      - ./nginx:/etc/nginx/conf.d
+    ports:
+      - "8000:8000"
